@@ -227,5 +227,18 @@
 <script src="js/lib/lenis.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var v=document.getElementById('voice'), t=document.getElementById('voiceT');
+  if(!v) return;
+  v.title='Voice clip is not included in this demo';
+  v.addEventListener('click',function(){
+    if(!t) return;
+    var old=t.textContent;
+    t.textContent='Voice clip is not included in this demo';
+    setTimeout(function(){ t.textContent=old; }, 4000);
+  });
+});
+</script>
 </body>
 </html>
