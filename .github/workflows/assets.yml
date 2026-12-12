@@ -34,7 +34,7 @@ jobs:
           mkdir -p assets/img assets/fonts assets/film
           IM=$(command -v magick || command -v convert); conv() { $IM "/tmp/src/$1.jpg" -resize 1600x900^ -gravity center -extent 1600x900 -quality 72 "assets/img/$2.webp"; }
           for n in sky window window-frame descent descent-frame footer footer_clean; do conv sky "$n"; done
-          for n in flyin climb top plane_side; do conv plane "$n"; done
+          for n in flyin flyby climb top plane_side; do conv plane "$n"; done
           for n in cutaway roofshadow roofcut seatmap dive2 seat27; do conv aisle "$n"; done
           for n in welcome_fix lead; do conv crew "$n"; done
           for n in meal meal_machboos meal_garden suite; do conv suite "$n"; done
