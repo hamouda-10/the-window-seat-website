@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick ffmpeg
       - name: Fetch source imagery
         run: |
           curl -sL -o /tmp/a1.js https://raw.githubusercontent.com/hamouda-10/sama-airways/main/assets-1.js
@@ -30,18 +32,18 @@ jobs:
         run: |
           set -e
           mkdir -p assets/img assets/fonts assets/film
-          conv() { convert "/tmp/src/$1.jpg" -resize 1600x900^ -gravity center -extent 1600x900 -quality 72 "assets/img/$2.webp"; }
+          IM=$(command -v magick || command -v convert); conv() { $IM "/tmp/src/$1.jpg" -resize 1600x900^ -gravity center -extent 1600x900 -quality 72 "assets/img/$2.webp"; }
           for n in sky window descent descent-frame footer footer_clean; do conv sky "$n"; done
           for n in flyin climb top plane_side; do conv plane "$n"; done
           for n in cutaway roofshadow roofcut seatmap dive2 seat27; do conv aisle "$n"; done
           for n in welcome_fix lead; do conv crew "$n"; done
           for n in meal meal_machboos meal_garden suite; do conv suite "$n"; done
           conv business seat
-          convert /tmp/src/sky.jpg -resize 1600x900^ -gravity center -extent 1600x900 -fill '#0a0a0c' -colorize 55% -quality 72 assets/img/shade.webp
-          convert -size 400x400 xc:'#D71921' -fill white -font DejaVu-Sans-Bold -pointsize 260 -gravity center -annotate 0 'W' assets/img/logo_mark.png
-          convert -size 900x220 xc:none -fill white -font DejaVu-Sans-Bold -pointsize 92 -gravity center -annotate 0 'WINDOW SEAT' assets/img/logo_word.png
-          convert -size 120x60 xc:none -fill '#C9A45C' -draw 'ellipse 60,30 46,17 0,360' -fill '#0B0C0E' -draw 'polygon 100,30 118,18 118,42' assets/img/fish.webp
-          convert /tmp/src/sky.jpg -resize 1200x630^ -gravity center -extent 1200x630 -quality 82 assets/og.jpg
+          $IM /tmp/src/sky.jpg -resize 1600x900^ -gravity center -extent 1600x900 -fill '#0a0a0c' -colorize 55% -quality 72 assets/img/shade.webp
+          $IM -size 400x400 xc:'#D71921' -fill white -font DejaVu-Sans-Bold -pointsize 260 -gravity center -annotate 0 'W' assets/img/logo_mark.png
+          $IM -size 900x220 xc:none -fill white -font DejaVu-Sans-Bold -pointsize 92 -gravity center -annotate 0 'WINDOW SEAT' assets/img/logo_word.png
+          $IM -size 120x60 xc:none -fill '#C9A45C' -draw 'ellipse 60,30 46,17 0,360' -fill '#0B0C0E' -draw 'polygon 100,30 118,18 118,42' assets/img/fish.webp
+          $IM /tmp/src/sky.jpg -resize 1200x630^ -gravity center -extent 1200x630 -quality 82 assets/og.jpg
           cp assets/img/logo_mark.png favicon.png
       - name: Fonts
         run: |
